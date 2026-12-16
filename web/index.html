@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="卡通风登录界面演示页面，支持账号密码输入、校验与状态反馈。">
+  <title>欢迎回来 · 卡通登录</title>
+  <link rel="stylesheet" href="styles/login.css">
+</head>
+<body>
+  <main class="page">
+    <section class="login-shell" aria-labelledby="login-title">
+      <div class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <svg class="mascot" viewBox="0 0 320 260" focusable="false" aria-hidden="true">
+            <path class="art-blob" d="M38 152c-8-52 26-98 74-108 34-7 56 10 84 8 42-3 84 24 89 76 5 50-28 88-80 92-34 3-55-8-82-6-44 3-79-18-85-62Z" fill="#FFEDD5" stroke="#24324A" stroke-width="4" stroke-linejoin="round"/>
+            <path class="art-sparkle" d="M48 54l6 14 14 6-14 6-6 14-6-14-14-6 14-6 6-14Z" fill="#FDE68A" stroke="#24324A" stroke-width="3" stroke-linejoin="round"/>
+            <path class="art-sparkle" d="M268 158l5 11 11 5-11 5-5 11-5-11-11-5 11-5 5-11Z" fill="#FDE68A" stroke="#24324A" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="266" cy="58" r="8" fill="#FFEDD5" stroke="#24324A" stroke-width="3"/>
+            <circle cx="54" cy="190" r="6" fill="#FDE68A" stroke="#24324A" stroke-width="3"/>
+            <path d="M106 198c0-28 24-46 54-46s54 18 54 46v18H106v-18Z" fill="#0F766E" stroke="#24324A" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="104" cy="82" r="26" fill="#FDE68A" stroke="#24324A" stroke-width="4"/>
+            <circle cx="216" cy="82" r="26" fill="#FDE68A" stroke="#24324A" stroke-width="4"/>
+            <circle cx="104" cy="82" r="12" fill="#FFF7ED"/>
+            <circle cx="216" cy="82" r="12" fill="#FFF7ED"/>
+            <circle cx="160" cy="122" r="78" fill="#FEF3C7" stroke="#24324A" stroke-width="4"/>
+            <ellipse cx="112" cy="144" rx="13" ry="8" fill="#FDA4AF" opacity="0.85"/>
+            <ellipse cx="208" cy="144" rx="13" ry="8" fill="#FDA4AF" opacity="0.85"/>
+            <circle cx="132" cy="116" r="9" fill="#24324A"/>
+            <circle cx="188" cy="116" r="9" fill="#24324A"/>
+            <circle cx="135" cy="113" r="3" fill="#FFFFFF"/>
+            <circle cx="191" cy="113" r="3" fill="#FFFFFF"/>
+            <ellipse cx="160" cy="136" rx="8" ry="6" fill="#24324A"/>
+            <path d="M143 150c5 10 29 10 34 0" fill="none" stroke="#24324A" stroke-width="4" stroke-linecap="round"/>
+            <path d="M130 197c8 8 20 12 30 12s22-4 30-12" fill="none" stroke="#FDE68A" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="160" cy="188" r="6" fill="#FDE68A" stroke="#24324A" stroke-width="3"/>
+          </svg>
+        </div>
+        <p class="demo-badge">演示模式 · 本地占位登录</p>
+      </div>
+
+      <div class="card">
+        <div id="login-panel">
+          <h1 id="login-title">欢迎回来</h1>
+          <p class="subtitle">登录后继续你的旅程，今天也要元气满满</p>
+
+          <form id="login-form" method="post" novalidate>
+            <div class="field">
+              <label for="account">账号</label>
+              <div class="control">
+                <input
+                  id="account"
+                  name="account"
+                  type="text"
+                  autocomplete="username"
+                  placeholder="请输入账号"
+                  required>
+              </div>
+              <p class="field-error" id="account-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="password">密码</label>
+              <div class="control password-control">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="请输入密码"
+                  required>
+                <button
+                  type="button"
+                  id="toggle-password"
+                  class="toggle-password"
+                  aria-controls="password"
+                  aria-pressed="false"
+                  aria-label="显示密码">
+                  <span id="toggle-password-text" aria-hidden="true">显示</span>
+                </button>
+              </div>
+              <p class="field-error" id="password-error" aria-live="polite"></p>
+            </div>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+            <button type="submit" id="login-button" class="login-button">
+              <span id="login-button-label">登录</span>
+            </button>
+          </form>
+
+          <p id="noscript-tip" class="noscript-tip">请启用 JavaScript 以使用登录功能。</p>
+        </div>
+
+        <section id="success-panel" class="success-panel" role="status" aria-live="polite" aria-labelledby="success-title" hidden>
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <h2 id="success-title" tabindex="-1">登录成功</h2>
+          <p>欢迎回来！这里是占位成功页，后续将接入真实业务页面。</p>
+          <button type="button" id="back-to-login" class="login-button">返回登录</button>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/login-core.js"></script>
+  <script src="js/auth-adapter.js"></script>
+  <script src="js/login-ui.js"></script>
+</body>
+</html>
